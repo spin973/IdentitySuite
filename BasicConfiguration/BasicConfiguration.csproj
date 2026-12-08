@@ -8,8 +8,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="IdentitySuite" Version="3.2.0" />
-      <PackageReference Include="IdentitySuite.EntityFrameworkCore.SqlServer" Version="3.2.0" />
+      <PackageReference Include="IdentitySuite" Version="3.2.3" />
+      <PackageReference Include="IdentitySuite.EntityFrameworkCore.SqlServer" Version="3.2.3" />
     </ItemGroup>
 
 </Project>
