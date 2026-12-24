@@ -1,0 +1,16 @@
+@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<h1>Hello, world!</h1>
+
+<p>This is a Blazor Web App in Interactive Server mode: the components run on the server, and the tokens never reach the browser.</p>
+
+<AuthorizeView>
+    <Authorized>
+        <p>You are signed in as <strong>@context.User.Identity?.Name</strong>.</p>
+    </Authorized>
+    <NotAuthorized>
+        <p>You are not signed in. Open <a href="weather">Weather</a> or <a href="claims">User claims</a>: both ask for the login.</p>
+    </NotAuthorized>
+</AuthorizeView>

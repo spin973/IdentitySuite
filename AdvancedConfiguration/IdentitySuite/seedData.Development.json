@@ -14,6 +14,19 @@
     },
     {
       "ApplicationType": "web",
+      "ClientId": "blazor-server-client",
+      "DisplayName": "Blazor Server Client",
+      "ClientType": "confidential",
+      "ClientSecret": "KfD13PbkqHIj5qvvEueV2xXFRhtW6LD1",
+      "ConsentType": "explicit",
+      "RedirectUris": [ "https://localhost:5014/signin-oidc" ],
+      "PostLogoutRedirectUris": [ "https://localhost:5014/signout-callback-oidc" ],
+      "Permissions": [ "ept:authorization", "ept:end_session", "ept:token", "ept:pushed_authorization", "gt:authorization_code", "gt:refresh_token", "rst:code", "scp:email", "scp:profile", "scp:roles", "scp:Public.Webapi" ],
+      "Requirements": [ "ft:pkce", "ft:par" ],
+      "Properties": { "urn:net:identitysuite:property:type": "2" }
+    },
+    {
+      "ApplicationType": "web",
       "ClientId": "mvc-client",
       "DisplayName": "MVC Client",
       "ClientType": "confidential",

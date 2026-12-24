@@ -1,0 +1,89 @@
+@page "/weather"
+@attribute [Authorize]
+@inject WeatherApiClient WeatherApi
+@inject ILogger<Weather> Logger
+
+<PageTitle>Weather</PageTitle>
+
+<h1>Weather</h1>
+
+<p>These data come from the Web API, called by the server with the access token of the user.</p>
+
+<button class="btn btn-primary mb-3" disabled="@_loading" @onclick="LoadAsync">Refresh</button>
+
+@if (_error)
+{
+    <p class="text-danger" role="alert">The Web API is not available. Is the WebApi project running?</p>
+}
+else if (_signInRequired)
+{
+    <p role="alert">Your session has expired: <a href="authentication/login?returnUrl=/weather">sign in again</a>.</p>
+}
+else if (Forecasts is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th aria-label="Temperature in Celsius">Temp. (C)</th>
+                <th aria-label="Temperature in Fahrenheit">Temp. (F)</th>
+                <th>Summary</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var forecast in Forecasts)
+            {
+                <tr>
+                    <td>@forecast.Date.ToShortDateString()</td>
+                    <td>@forecast.TemperatureC</td>
+                    <td>@forecast.TemperatureF</td>
+                    <td>@forecast.Summary</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private bool _loading;
+    private bool _error;
+    private bool _signInRequired;
+
+    // The page is rendered twice, first in the HTML and then in the circuit: the data go from one to the other
+    // instead of being asked for again.
+    [PersistentState]
+    public WeatherForecast[]? Forecasts { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Forecasts is null)
+        {
+            await LoadAsync();
+        }
+    }
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        _error = false;
+
+        try
+        {
+            Forecasts = await WeatherApi.GetForecastsAsync();
+            _signInRequired = Forecasts is null;
+        }
+        catch (HttpRequestException ex)
+        {
+            Logger.LogError(ex, "The call to the Web API failed.");
+            _error = true;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

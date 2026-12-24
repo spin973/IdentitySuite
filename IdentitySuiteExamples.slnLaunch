@@ -18,6 +18,11 @@
         "DebugTarget": "https"
       },
       {
+        "Path": "Clients\\BlazorServerClient\\BlazorServerClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
         "Path": "Clients\\MvcClient\\MvcClient.csproj",
         "Action": "Start",
         "DebugTarget": "https"
@@ -58,6 +63,11 @@
         "DebugTarget": "https"
       },
       {
+        "Path": "Clients\\BlazorServerClient\\BlazorServerClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
         "Path": "Clients\\MvcClient\\MvcClient.csproj",
         "Action": "Start",
         "DebugTarget": "https"
@@ -89,6 +99,11 @@
       },
       {
         "Path": "Clients\\BlazorClient\\BlazorClient\\BlazorClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\BlazorServerClient\\BlazorServerClient.csproj",
         "Action": "Start",
         "DebugTarget": "https"
       },
@@ -134,6 +149,26 @@
       },
       {
         "Path": "Clients\\BlazorClient\\BlazorClient\\BlazorClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      }
+    ]
+  },
+  {
+    "Name": "Basic + Blazor Server",
+    "Projects": [
+      {
+        "Path": "BasicConfiguration\\BasicConfiguration.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\WebApi\\WebApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\BlazorServerClient\\BlazorServerClient.csproj",
         "Action": "Start",
         "DebugTarget": "https"
       }

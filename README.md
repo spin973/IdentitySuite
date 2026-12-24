@@ -9,7 +9,8 @@ This repository contains two demo projects that demonstrate how to configure the
 - **BasicConfiguration**: Minimum configuration required to get IdentitySuite up and running.
 - **AdvancedConfiguration**: Advanced example with customization of OpenIddict endpoints.
 - **Clients**: Some projects with minimal configuration to play with:
-  - **BlazorClient**: Blazor web application, Authorization code flow + PKCE, use access tokens for the Web API
+  - **BlazorClient**: Blazor web application in Interactive Auto mode (server and WebAssembly), Authorization code flow + PKCE, use access tokens for the Web API
+  - **BlazorServerClient**: Blazor web application in Interactive Server mode, Authorization code flow + PKCE, keeps the tokens on the server and renews them, use access tokens for the Web API
   - **MvcClient**: ASP.NET Core MVC web application, a server-side application using OpenID Connect, use access tokens for the Web API
   - **ClientCredentialFlow**: Console application, a client using the Client Credentials flow, request access tokens for the Web API
   - **ResourceOwnerPassword**: Console application, a client using the Resource Owner Password Credentials flow, request access tokens for the Web API
@@ -54,9 +55,20 @@ You can use the clients in the `Clients` folder to test the IdentitySuite server
 
 1. Start `BasicConfiguration` or `AdvancedConfiguration`
 2. Start `Clients/WebApi` with `dotnet run --launch-profile https`
-3. Start the client. For `BlazorClient` and `MvcClient` use the `https` profile too
+3. Start the client. For `BlazorClient`, `BlazorServerClient` and `MvcClient` use the `https` profile too
 
-> **Note**: without a license key the server runs in free mode, which allows 3 different clients. This repository has 4 of them (`BlazorClient`, `MvcClient`, `ClientCredentialFlow` and `DeviceAuthorizationFlow`; `ResourceOwnerPassword` doesn't use a client id): the fourth one to request a token gets the `unauthorized_client` error.
+> **Note**: without a license key the server runs in free mode, which allows 3 different clients. This repository has 5 of them (`BlazorClient`, `BlazorServerClient`, `MvcClient`, `ClientCredentialFlow` and `DeviceAuthorizationFlow`; `ResourceOwnerPassword` doesn't use a client id): the fourth one to request a token gets the `unauthorized_client` error.
+
+### BlazorClient or BlazorServerClient?
+
+The login is the same, what comes after it is not:
+
+- **BlazorClient** (Interactive Auto) also runs in the browser. The calls to the Web API go through its server, which reads the token from the authentication cookie.
+- **BlazorServerClient** (Interactive Server) runs only on the server. Once the page is open there is no HTTP request to read the cookie from, so the tokens stay in the memory of the server (`UserSessionStore`), are renewed there (`AccessTokenProvider`) and never reach the browser. The memory is lost at every restart, and the users go through the login again: with more than one server use a shared store.
+
+The client secrets in this repository are samples: in your application generate a new one and keep it out of the source code, for example in the [user secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets) or in an environment variable.
+
+If your database was created before `BlazorServerClient` was added, the client is missing: the sample clients are written only at the first run. Create it in the administration pages of the server, copying the values from `IdentitySuite/seedData.Development.json`.
 
 `ResourceOwnerPassword` asks for the administrator password shown at the first run. This flow is included only for legacy applications: prefer the authorization code flow for new ones.
 
