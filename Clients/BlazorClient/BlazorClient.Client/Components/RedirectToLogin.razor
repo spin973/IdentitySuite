@@ -3,6 +3,7 @@
 @code {
     protected override void OnInitialized()
     {
-        NavigationManager.NavigateTo($"Authentication/LogIn?returnUrl={Uri.EscapeDataString(NavigationManager.Uri)}", forceLoad: true);
+        var returnUrl = "/" + NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
+        NavigationManager.NavigateTo($"Authentication/LogIn?returnUrl={Uri.EscapeDataString(returnUrl)}", forceLoad: true);
     }
 }

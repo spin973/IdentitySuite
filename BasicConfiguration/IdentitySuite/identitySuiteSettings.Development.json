@@ -49,6 +49,20 @@
           "QueueLimit": 0,
           "AutoReplenishment": true
         },
+        "oidc-client-endpoints": {
+          "PermitLimit": 300,
+          "SegmentsPerWindow": 6,
+          "Window": "00:01:00",
+          "QueueLimit": 0,
+          "AutoReplenishment": true
+        },
+        "identity-endpoints": {
+          "PermitLimit": 10,
+          "SegmentsPerWindow": 10,
+          "Window": "00:05:00",
+          "QueueLimit": 0,
+          "AutoReplenishment": true
+        },
         "global-endpoints": {
           "PermitLimit": 100,
           "SegmentsPerWindow": 5,
@@ -130,6 +144,7 @@
             "StoreName": "My"
           },
           "ExpiredCertificates": [],
+          "NotifyEmail": "",
           "CertificateExpiryAlertThresholdDays": 7
         }
       }
@@ -154,7 +169,10 @@
       "MaxLengthForKeys": 0,
       "EnableUserRegistration": true,
       "EnablePasskeyLogin": true,
-      "EnableSocialLogin": true
+      "EnableSocialLogin": true,
+      "SoftEmailVerification": false,
+      "EnableEmailAuthenticator": false,
+      "EnablePhoneAuthenticator": false
     },
     "GoogleFontKey": "",
     "LicenseKey": "",

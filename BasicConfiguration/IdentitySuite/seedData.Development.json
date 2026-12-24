@@ -41,7 +41,7 @@
       "DisplayName": "Device Client",
       "ClientType": "public",
       "ConsentType": "explicit",
-      "Permissions": [ "ept:token", "ept:device_authorization", "gt:urn:ietf:params:oauth:grant-type:device_code", "gt:refresh_token", "scp:email", "scp:profile", "scp:roles" ],
+      "Permissions": [ "ept:token", "ept:device_authorization", "gt:urn:ietf:params:oauth:grant-type:device_code", "gt:refresh_token", "scp:email", "scp:profile", "scp:roles", "scp:Public.Webapi" ],
       "Properties": { "urn:net:identitysuite:property:type": "5" }
     }
   ],

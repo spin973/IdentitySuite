@@ -12,36 +12,55 @@ This repository contains two demo projects that demonstrate how to configure the
   - **BlazorClient**: Blazor web application, Authorization code flow + PKCE, use access tokens for the Web API
   - **MvcClient**: ASP.NET Core MVC web application, a server-side application using OpenID Connect, use access tokens for the Web API
   - **ClientCredentialFlow**: Console application, a client using the Client Credentials flow, request access tokens for the Web API
-  - **ResourceOwnerFlow**: Console application, a client using the Resource Owner Password Credentials flow, request access tokens for the Web API
+  - **ResourceOwnerPassword**: Console application, a client using the Resource Owner Password Credentials flow, request access tokens for the Web API
   - **DeviceAuthorizationFlow**: Console application, a client using the Device Authorization flow, request access tokens for the Web API
   - **WebApi**: ASP.NET Core Web API application, a resource using introspection to validate tokens
   - More to come
+
+## First run
+
+These steps apply to both `BasicConfiguration` and `AdvancedConfiguration`. Run one of them at a time: they use the same port.
+
+1. Trust the ASP.NET Core development certificate, if you haven't already: `dotnet dev-certs https --trust`
+2. Open `IdentitySuite/identitySuiteSettings.Development.json` in the project folder and, before starting the server:
+   - check the connection string in `ConnectionStrings` (SQL Server LocalDB by default)
+   - in the `Database` section change `"Initialize": false` to `"Initialize": true`, so that the database is created
+3. From the project folder, start the server on `https://localhost:5000`, the address used by all the clients: `dotnet run --launch-profile https`
+4. Look in the console for the line `Generated initial password for seed user admin@IdentitySuite.local` and **save the password**: it is random and is written only once. The same line is in the `IdentitySuite/logs` folder
+
+The first run creates the database, fills it with the sample clients (`IdentitySuite/seedData.Development.json`) and sets `"Initialize"` back to `false`. From then on just start the server: step 2 is no longer needed.
+
+> **Warning**: `"Initialize": true` **deletes and recreates** the database in the connection string. Set it again only to start from scratch, and never point it to a database you want to keep.
 
 ## BasicConfiguration
 
 The project in the `BasicConfiguration` folder shows the essential configuration to integrate IdentitySuite into your project.
 
-### Configuration
-1. Configure your database by editing the connection string in: `/IdentitySuite/identitySuiteSettings.Development.json`
-2. Run `dotnet restore`
-3. Start the project with `dotnet run`
+To start it, follow the steps in [First run](#first-run).
 
 ## AdvancedConfiguration
 
 The project in the `AdvancedConfiguration` folder demonstrates how to customize OpenIddict endpoints to meet your specific needs.
 
 ### Demonstrated Features
-- Customize Authorization Endpoints
+- Customize the authorization, consent, token, user info, logout and device verification endpoints
 
-### Configuration
-1. Configure your database by editing the connection string in: `/IdentitySuite/identitySuiteSettings.Development.json`
-2. Run `dotnet restore`
-3. Start the project with `dotnet run`
+To start it, follow the steps in [First run](#first-run).
 
 
 ## Using Clients
 
-You can use the clients in the `Client` folder to test the IdentitySuite server. Each client has its own configuration and can run independently or simultaneously (according to your license). Each client has the ability to call the `WebAPI` server (weatherforecast endpoint) to verify that authentication is working.
+You can use the clients in the `Clients` folder to test the IdentitySuite server. Each client has its own configuration and can run independently or simultaneously (according to your license). Each client has the ability to call the `WebApi` server (weatherforecast endpoint) to verify that authentication is working.
+
+1. Start `BasicConfiguration` or `AdvancedConfiguration`
+2. Start `Clients/WebApi` with `dotnet run --launch-profile https`
+3. Start the client. For `BlazorClient` and `MvcClient` use the `https` profile too
+
+> **Note**: without a license key the server runs in free mode, which allows 3 different clients. This repository has 4 of them (`BlazorClient`, `MvcClient`, `ClientCredentialFlow` and `DeviceAuthorizationFlow`; `ResourceOwnerPassword` doesn't use a client id): the fourth one to request a token gets the `unauthorized_client` error.
+
+`ResourceOwnerPassword` asks for the administrator password shown at the first run. This flow is included only for legacy applications: prefer the authorization code flow for new ones.
+
+In Visual Studio you can start the server and the clients together with the launch profiles in `IdentitySuiteExamples.slnLaunch`. On the first run start the server alone, so that the database is ready before the console clients use it.
 
 ## 📚 Documentation & Commercial Options
 

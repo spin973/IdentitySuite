@@ -57,7 +57,7 @@ builder.Services.AddAuthentication(options =>
 })
 .AddCookie(options =>
 {
-    options.Cookie.SameSite = SameSiteMode.None;
+    options.Cookie.SameSite = SameSiteMode.Lax;
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     options.Cookie.HttpOnly = true;
     options.LoginPath = new PathString("/Authentication/LogIn");
@@ -69,7 +69,8 @@ builder.Services.ConfigureCookieOidc(CookieAuthenticationDefaults.Authentication
 builder.Services.AddAuthorization();
 builder.Services.AddCascadingAuthenticationState();
 
-builder.Services.AddControllers();
+// AddControllersWithViews registers the services needed by [ValidateAntiForgeryToken].
+builder.Services.AddControllersWithViews();
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<TokenHandler>();

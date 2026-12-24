@@ -1,0 +1,142 @@
+[
+  {
+    "Name": "Advanced+Clients",
+    "Projects": [
+      {
+        "Path": "AdvancedConfiguration\\AdvancedConfiguration.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\WebApi\\WebApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\BlazorClient\\BlazorClient\\BlazorClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\MvcClient\\MvcClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\DeviceAuthorizationFlow\\ConsoleClient\\ConsoleClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "ConsoleClient"
+      },
+      {
+        "Path": "Clients\\ClientCredentialFlow\\ConsoleClient\\ConsoleClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "ConsoleClient"
+      },
+      {
+        "Path": "Clients\\ResourceOwnerPassword\\ClientConsole\\ConsoleClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "ConsoleClient"
+      }
+    ]
+  },
+  {
+    "Name": "Basic+Clients",
+    "Projects": [
+      {
+        "Path": "BasicConfiguration\\BasicConfiguration.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\WebApi\\WebApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\BlazorClient\\BlazorClient\\BlazorClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\MvcClient\\MvcClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\ClientCredentialFlow\\ConsoleClient\\ConsoleClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "ConsoleClient"
+      },
+      {
+        "Path": "Clients\\DeviceAuthorizationFlow\\ConsoleClient\\ConsoleClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "ConsoleClient"
+      },
+      {
+        "Path": "Clients\\ResourceOwnerPassword\\ClientConsole\\ConsoleClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "ConsoleClient"
+      }
+    ]
+  },
+  {
+    "Name": "WebClients",
+    "Projects": [
+      {
+        "Path": "Clients\\WebApi\\WebApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\BlazorClient\\BlazorClient\\BlazorClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\MvcClient\\MvcClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\ClientCredentialFlow\\ConsoleClient\\ConsoleClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "ConsoleClient"
+      },
+      {
+        "Path": "Clients\\DeviceAuthorizationFlow\\ConsoleClient\\ConsoleClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "ConsoleClient"
+      },
+      {
+        "Path": "Clients\\ResourceOwnerPassword\\ClientConsole\\ConsoleClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "ConsoleClient"
+      }
+    ]
+  },
+  {
+    "Name": "Blazor",
+    "Projects": [
+      {
+        "Path": "Clients\\BlazorClient\\BlazorClient\\BlazorClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      }
+    ]
+  },
+  {
+    "Name": "Advanced + Blazor",
+    "Projects": [
+      {
+        "Path": "AdvancedConfiguration\\AdvancedConfiguration.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Clients\\BlazorClient\\BlazorClient\\BlazorClient.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      }
+    ]
+  }
+]

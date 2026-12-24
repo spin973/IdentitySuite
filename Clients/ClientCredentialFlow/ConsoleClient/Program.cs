@@ -67,5 +67,5 @@ static async Task<string> GetResourceAsync(IServiceProvider provider, string tok
         return await response.Content.ReadAsStringAsync();
     }
 
-    return string.Empty;
+    return $"the request failed with status code {(int)response.StatusCode} ({response.ReasonPhrase})";
 }

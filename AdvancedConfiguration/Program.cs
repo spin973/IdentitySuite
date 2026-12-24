@@ -18,7 +18,9 @@ builder.AddIdentitySuiteServices(options =>
         UserInfoEndpoint = CustomEndpoints.UserInfoEndpointDelegate,
         TokenEndpoint = CustomEndpoints.TokenEndpointDelegate,
         LogoutGetEndpoint = CustomEndpoints.LogoutGetEndpointDelegate,
-        LogoutPostEndpoint = CustomEndpoints.LogoutPostEndpointDelegate
+        LogoutPostEndpoint = CustomEndpoints.LogoutPostEndpointDelegate,
+        VerifyGetEndpoint = CustomEndpoints.VerifyGetEndpointDelegate,
+        VerifyPostEndpoint = CustomEndpoints.VerifyPostEndpointDelegate
     };
 });
 

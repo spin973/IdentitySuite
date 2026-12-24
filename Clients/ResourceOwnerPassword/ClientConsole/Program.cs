@@ -1,8 +1,8 @@
-﻿using System.Net;
-using System.Net.Http.Headers;
-using System.Net.Http.Json;
+﻿using System.Net.Http.Headers;
+using System.Text;
 using Microsoft.Extensions.DependencyInjection;
 using OpenIddict.Client;
+using static OpenIddict.Abstractions.OpenIddictExceptions;
 
 var services = new ServiceCollection();
 
@@ -33,9 +33,26 @@ services.AddOpenIddict()
 
 await using var provider = services.BuildServiceProvider();
 
-const string email = "admin@IdentitySuite.local", password = "P@ssw0rd1234!";
+const string email = "admin@IdentitySuite.local";
 
-var token = await GetTokenAsync(provider, email, password);
+// The administrator password is generated during the database initialization and written only once in the
+// startup log of the server ("Generated initial password for seed user"). Use the new one if you changed it.
+Console.Write("Password for {0}: ", email);
+var password = ReadPassword();
+
+string token;
+try
+{
+    token = await GetTokenAsync(provider, email, password);
+}
+catch (ProtocolException exception)
+{
+    Console.WriteLine("The token request was rejected ({0}). Check the password; accounts that are locked out " +
+                      "or use two-factor authentication can't use this flow.", exception.Error);
+    Console.ReadLine();
+    return;
+}
+
 Console.WriteLine("Access token: {0}", token);
 Console.WriteLine();
 
@@ -44,6 +61,30 @@ Console.WriteLine("API response: {0}", resource);
 
 Console.ReadLine();
 
+static string ReadPassword()
+{
+    if (Console.IsInputRedirected)
+    {
+        return Console.ReadLine() ?? string.Empty;
+    }
+
+    var password = new StringBuilder();
+    ConsoleKeyInfo key;
+    while ((key = Console.ReadKey(intercept: true)).Key is not ConsoleKey.Enter)
+    {
+        if (key.Key is ConsoleKey.Backspace)
+        {
+            password.Length = Math.Max(0, password.Length - 1);
+        }
+        else if (!char.IsControl(key.KeyChar))
+        {
+            password.Append(key.KeyChar);
+        }
+    }
+
+    Console.WriteLine();
+    return password.ToString();
+}
 
 static async Task<string> GetTokenAsync(IServiceProvider provider, string email, string password)
 {
@@ -72,5 +113,5 @@ static async Task<string> GetResourceAsync(IServiceProvider provider, string tok
         return await response.Content.ReadAsStringAsync();
     }
 
-    return string.Empty;
+    return $"the request failed with status code {(int)response.StatusCode} ({response.ReasonPhrase})";
 }

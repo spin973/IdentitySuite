@@ -45,15 +45,7 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod()
               .AllowCredentials()));
 
-builder.Services.AddAuthorizationBuilder()
-    .AddPolicy("Admin", policy =>
-        policy.RequireAuthenticatedUser()
-              .AddAuthenticationSchemes(OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme)
-              .RequireRole("Admin"))
-    .AddPolicy("User", policy =>
-        policy.RequireAuthenticatedUser()
-              .AddAuthenticationSchemes(OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme)
-              .RequireRole("User"));
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
 

@@ -1,4 +1,4 @@
-﻿using Matty.Client;
+﻿using ConsoleClient;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -44,7 +44,7 @@ var host = new HostBuilder()
                     Issuer = new Uri("https://localhost:5000/", UriKind.Absolute),
 
                     ClientId = "device",
-                    Scopes = { Scopes.Email, Scopes.Profile, Scopes.Roles, Scopes.OfflineAccess }
+                    Scopes = { Scopes.Email, Scopes.Profile, Scopes.Roles, Scopes.OfflineAccess, "Public.Webapi" }
                 });
             });
 

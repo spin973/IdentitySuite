@@ -12,13 +12,18 @@ using System.Collections.Specialized;
 public class AuthenticationController : Controller
 {
     [HttpGet]
-    public ActionResult LogIn([FromQuery] string returnUrl)
+    public ActionResult LogIn([FromQuery] string? returnUrl)
     {
-        return Challenge(new AuthenticationProperties { RedirectUri = returnUrl ?? "/" }, OpenIdConnectDefaults.AuthenticationScheme);
+        // Only accept local URLs: anything else would allow a link to this application
+        // to send the user to an external site after the login (open redirect).
+        var redirectUri = Url.IsLocalUrl(returnUrl) ? returnUrl : "/";
+
+        return Challenge(new AuthenticationProperties { RedirectUri = redirectUri }, OpenIdConnectDefaults.AuthenticationScheme);
     }
 
-    [HttpGet, HttpPost]
+    [HttpPost]
     [Authorize]
+    [ValidateAntiForgeryToken]
     public ActionResult LogOut()
     {
         // Instruct the cookies middleware to delete the local cookie created when the user agent

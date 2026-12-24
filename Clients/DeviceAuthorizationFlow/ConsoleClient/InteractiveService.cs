@@ -1,22 +1,26 @@
 ﻿using Microsoft.Extensions.Hosting;
 using OpenIddict.Client;
 using Spectre.Console;
+using System.Net.Http.Headers;
 using static OpenIddict.Abstractions.OpenIddictConstants;
 using static OpenIddict.Abstractions.OpenIddictExceptions;
 
-namespace Matty.Client;
+namespace ConsoleClient;
 
 public class InteractiveService : BackgroundService
 {
     private readonly IHostApplicationLifetime _lifetime;
     private readonly OpenIddictClientService _service;
+    private readonly IHttpClientFactory _httpClientFactory;
 
     public InteractiveService(
         IHostApplicationLifetime lifetime,
-        OpenIddictClientService service)
+        OpenIddictClientService service,
+        IHttpClientFactory httpClientFactory)
     {
         _lifetime = lifetime;
         _service = service;
+        _httpClientFactory = httpClientFactory;
     }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -54,13 +58,13 @@ public class InteractiveService : BackgroundService
             }
 
             // Wait for the user to complete the demand on the other device.
-            var principal = (await _service.AuthenticateWithDeviceAsync(new()
+            var authentication = await _service.AuthenticateWithDeviceAsync(new()
             {
                 CancellationToken = stoppingToken,
                 DeviceCode = result.DeviceCode,
                 Interval = result.Interval,
                 Timeout = result.ExpiresIn < TimeSpan.FromMinutes(5) ? result.ExpiresIn : TimeSpan.FromMinutes(5)
-            })).Principal;
+            });
 
             AnsiConsole.MarkupLine("[green]Authentication successful:[/]");
 
@@ -69,7 +73,7 @@ public class InteractiveService : BackgroundService
                 .AddColumn(new TableColumn("Claim value type").Centered())
                 .AddColumn(new TableColumn("Claim value").Centered());
 
-            foreach (var claim in principal.Claims)
+            foreach (var claim in authentication.Principal.Claims)
             {
                 table.AddRow(
                     claim.Type.EscapeMarkup(),
@@ -78,6 +82,9 @@ public class InteractiveService : BackgroundService
             }
 
             AnsiConsole.Write(table);
+
+            var resource = await GetResourceAsync(authentication.AccessToken, stoppingToken);
+            AnsiConsole.MarkupLineInterpolated($"API response: {resource}");
         }
 
         catch (OperationCanceledException)
@@ -90,9 +97,22 @@ public class InteractiveService : BackgroundService
             AnsiConsole.MarkupLine("[yellow]The authorization was denied by the end user.[/]");
         }
 
-        catch
+        catch (Exception exception)
         {
-            AnsiConsole.MarkupLine("[red]An error occurred while trying to authenticate the user.[/]");
+            AnsiConsole.MarkupLineInterpolated($"[red]An error occurred: {exception.Message}[/]");
         }
+    }
+
+    private async Task<string> GetResourceAsync(string token, CancellationToken cancellationToken)
+    {
+        using var client = _httpClientFactory.CreateClient();
+        using var request = new HttpRequestMessage(HttpMethod.Get, "https://localhost:5002/weatherforecast");
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+        using var response = await client.SendAsync(request, cancellationToken);
+
+        return response.IsSuccessStatusCode
+            ? await response.Content.ReadAsStringAsync(cancellationToken)
+            : $"the request failed with status code {(int)response.StatusCode} ({response.ReasonPhrase})";
     }
 }

@@ -361,7 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
-/AdvancedConfiguration/IdentitySuite/Resources/clients/css/mvc-client.min.css
-/BasicConfiguration/IdentitySuite/Resources/clients/css/mvc-client.min.css
+*.backup_*
 /AdvancedConfiguration/Certificates/.schedule
 /BasicConfiguration/Certificates/.schedule
